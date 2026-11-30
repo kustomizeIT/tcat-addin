@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- tcat Mail-Flag: Outlook Web Add-in (Compose).
+     Setzt beim Mail-Schreiben per Office.js die Kategorie "tcat" auf den
+     Entwurf. Die Kategorie wandert mit der Mail in die gesendeten Objekte;
+     der tcat-Sent-Items-Scan nimmt geflaggte Mails immer in den Capture-Feed.
+     Hosting: raw.githubusercontent.com (Repo kustomizeIT/tcat-addin, Branch main,
+     Ordner addin/). Bei anderem Hosting ALLE URLs hier anpassen. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xsi:type="MailApp">
+  <Id>3f9d4c7a-8b2e-4f6a-9d1c-5e8a7b2f4c10</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Kustomize</ProviderName>
+  <DefaultLocale>de-DE</DefaultLocale>
+  <DisplayName DefaultValue="tcat Flag" />
+  <Description DefaultValue="Markiert ausgehende Mails mit der Kategorie 'tcat' für die Übergabe an tcat." />
+  <IconUrl DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
+  <HighResolutionIconUrl DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
+  <AppDomains>
+    <AppDomain>https://raw.githubusercontent.com</AppDomain>
+    <AppDomain>https://cdn.jsdelivr.net</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.9" />
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://raw.githubusercontent.com/kustomizeIT/tcat-addin/main/addin/placeholder.html" />
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://raw.githubusercontent.com/kustomizeIT/tcat-addin/main/addin/placeholder.html" />
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets>
+        <bt:Set Name="Mailbox" MinVersion="1.9" />
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="funcFile" />
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabNewMailMessage" />
+            <Group id="msgCompose.group.tcat">
+              <Label resid="groupLabel" />
+              <Control xsi:type="Button" id="msgCompose.button.flag">
+                <Label resid="flagLabel" />
+                <Supertip resid="flagTip" />
+                <Icon>
+                  <bt:Image size="16" resid="icon16" />
+                  <bt:Image size="32" resid="icon32" />
+                  <bt:Image size="80" resid="icon80" />
+                </Icon>
+                <Action xsi:type="ExecuteFunction">
+                  <FunctionName>flagTcat</FunctionName>
+                </Action>
+              </Control>
+            </Group>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
+        <bt:Image id="icon32" DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
+        <bt:Image id="icon80" DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="funcFile" DefaultValue="https://raw.githubusercontent.com/kustomizeIT/tcat-addin/main/addin/functions.js" />
+        <bt:Url id="paneUrl" DefaultValue="https://raw.githubusercontent.com/kustomizeIT/tcat-addin/main/addin/placeholder.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="groupLabel" DefaultValue="tcat" />
+        <bt:String id="flagLabel" DefaultValue="An tcat übergeben" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="flagTip" DefaultValue="Setzt die Kategorie 'tcat' auf diese Mail (Klick erneut = Flag entfernen). Geflaggte Mails erscheinen automatisch in der tcat-Warteschlange." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
