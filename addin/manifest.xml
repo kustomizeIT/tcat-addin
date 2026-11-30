@@ -1,17 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<!-- tcat Mail-Flag: Outlook Web Add-in (Compose).
-     Setzt beim Mail-Schreiben per Office.js die Kategorie "tcat" auf den
-     Entwurf. Die Kategorie wandert mit der Mail in die gesendeten Objekte;
-     der tcat-Sent-Items-Scan nimmt geflaggte Mails immer in den Capture-Feed.
-     Hosting: raw.githack.com (commit-gepinnt, HTML als text/html), Repo
-     kustomizeIT/tcat-addin, Ordner addin/. Bei anderem Hosting ALLE URLs
-     hier anpassen. -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
            xsi:type="MailApp">
   <Id>3f9d4c7a-8b2e-4f6a-9d1c-5e8a7b2f4c10</Id>
-  <Version>1.3.0.0</Version>
+  <Version>1.4.0.0</Version>
   <ProviderName>Kustomize</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="tcat Flag" />
@@ -46,8 +39,8 @@
   </FormSettings>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Requirements>
-      <bt:Sets>
-        <bt:Set Name="Mailbox" MinVersion="1.9" />
+      <bt:Sets DefaultMinVersion="1.9">
+        <bt:Set Name="Mailbox" />
       </bt:Sets>
     </Requirements>
     <Hosts>
@@ -60,7 +53,10 @@
               <Label resid="groupLabel" />
               <Control xsi:type="Button" id="msgCompose.button.flag">
                 <Label resid="flagLabel" />
-                <Supertip resid="flagTip" />
+                <Supertip>
+                  <Title resid="flagLabel" />
+                  <Description resid="flagTip" />
+                </Supertip>
                 <Icon>
                   <bt:Image size="16" resid="icon16" />
                   <bt:Image size="32" resid="icon32" />
