@@ -3,14 +3,14 @@
      Setzt beim Mail-Schreiben per Office.js die Kategorie "tcat" auf den
      Entwurf. Die Kategorie wandert mit der Mail in die gesendeten Objekte;
      der tcat-Sent-Items-Scan nimmt geflaggte Mails immer in den Capture-Feed.
-     Hosting: jsDelivr-CDN (gh/kustomizeIT/tcat-addin@main, Ordner addin/),
-     korrekte MIME-Types. Bei anderem Hosting ALLE URLs hier anpassen. -->
+     Hosting: jsDelivr-CDN, commit-gepinnt (Repo kustomizeIT/tcat-addin, Ordner
+     addin/). Bei anderem Hosting ALLE URLs hier anpassen. -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
            xsi:type="MailApp">
   <Id>3f9d4c7a-8b2e-4f6a-9d1c-5e8a7b2f4c10</Id>
-  <Version>1.1.0.0</Version>
+  <Version>1.2.0.0</Version>
   <ProviderName>Kustomize</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="tcat Flag" />
@@ -31,13 +31,13 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@main/addin/placeholder.html" />
+        <SourceLocation DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@e45f001c23b1e34a9e7237df6e7a0f50ed4528cd/addin/placeholder.html" />
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@main/addin/placeholder.html" />
+        <SourceLocation DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@e45f001c23b1e34a9e7237df6e7a0f50ed4528cd/addin/placeholder.html" />
         <RequestedHeight>250</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -80,8 +80,8 @@
         <bt:Image id="icon80" DefaultValue="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6a9.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="funcFile" DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@main/addin/functions.js" />
-        <bt:Url id="paneUrl" DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@main/addin/placeholder.html" />
+        <bt:Url id="funcFile" DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@e45f001c23b1e34a9e7237df6e7a0f50ed4528cd/addin/functions.js" />
+        <bt:Url id="paneUrl" DefaultValue="https://cdn.jsdelivr.net/gh/kustomizeIT/tcat-addin@e45f001c23b1e34a9e7237df6e7a0f50ed4528cd/addin/placeholder.html" />
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="groupLabel" DefaultValue="tcat" />
